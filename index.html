@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aplicação web simples para controlar receitas, despesas e investimentos.">
+    <title>Controle Financeiro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="container">
+        <header class="topo">
+            <div>
+                <h1>Controle Financeiro</h1>
+                <p>Organize suas receitas, despesas e investimentos.</p>
+            </div>
+
+            <button id="btnTema">Modo escuro</button>
+        </header>
+
+        <section class="resumo">
+            <div class="card">
+                <span>Saldo dispon&iacute;vel</span>
+                <strong id="saldo">R$ 0,00</strong>
+            </div>
+
+            <div class="card">
+                <span>Receitas</span>
+                <strong id="receitas">R$ 0,00</strong>
+            </div>
+
+            <div class="card">
+                <span>Despesas</span>
+                <strong id="despesas">R$ 0,00</strong>
+            </div>
+
+            <div class="card">
+                <span>Aportado no m&ecirc;s</span>
+                <strong id="aportesMes">R$ 0,00</strong>
+            </div>
+
+            <div class="card">
+                <span>Total investido</span>
+                <strong id="totalInvestido">R$ 0,00</strong>
+            </div>
+
+            <div class="card">
+                <span>Patrim&ocirc;nio total</span>
+                <strong id="patrimonio">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <section class="formulario">
+            <h2>Nova transa&ccedil;&atilde;o</h2>
+
+            <form id="formTransacao">
+                <input type="text" id="descricao" placeholder="Descri&ccedil;&atilde;o" required>
+                <input type="number" id="valor" placeholder="Valor" step="0.01" required>
+                <input type="date" id="data" required>
+
+                <select id="tipo" required>
+                    <option value="">Tipo</option>
+                    <option value="receita">Receita</option>
+                    <option value="despesa">Despesa</option>
+                    <option value="investimento">Investimento</option>
+                </select>
+
+                <select id="categoria" required>
+                    <option value="">Categoria</option>
+                    <option value="alimentacao">Alimenta&ccedil;&atilde;o</option>
+                    <option value="transporte">Transporte</option>
+                    <option value="estudos">Estudos</option>
+                    <option value="lazer">Lazer</option>
+                    <option value="salario">Sal&aacute;rio</option>
+                    <option value="investimentos">Investimentos</option>
+                    <option value="outros">Outros</option>
+                </select>
+
+                <button type="submit">Adicionar</button>
+            </form>
+        </section>
+
+        <div class="filtro">
+            <label for="filtroMes">Filtrar por m&ecirc;s</label>
+            <input type="month" id="filtroMes">
+        </div>
+
+        <section class="historico">
+            <h2>Hist&oacute;rico</h2>
+            <ul id="listaTransacoes"></ul>
+        </section>
+
+        <section class="grafico">
+            <h2>Resumo Financeiro</h2>
+            <canvas id="graficoFinanceiro"></canvas>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
